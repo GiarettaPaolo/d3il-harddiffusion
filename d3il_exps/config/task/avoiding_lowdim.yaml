@@ -1,0 +1,23 @@
+name: avoiding_lowdim
+
+obs_dim: 4
+action_dim: 2
+
+dataset:
+  _target_: d3il_exps.dataset.avoiding_lowdim_dataset.AvoidingLowdimDataset
+  dataset_path: data/avoiding/avoiding_lowdim.npz
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps} - 1'}
+  pad_after: ${eval:'${n_action_steps} - 1'}
+  seed: ${training.seed}
+  val_ratio: 0.1
+  max_train_episodes: null
+
+env_runner:
+  _target_: d3il_exps.env_runner.avoiding_lowdim_runner.AvoidingLowdimRunner
+  env_name: avoiding-v0
+  n_obs_steps: ${n_obs_steps}
+  n_action_steps: ${n_action_steps}
+  n_eval_episodes: 10
+  max_steps: 200
+  seed: ${training.seed}

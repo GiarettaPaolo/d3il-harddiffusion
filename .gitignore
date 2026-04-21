@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Project outputs
+outputs/
+logs/
+wandb/
+
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# Downloaded / extracted datasets
+data/
+*.zip
+*.tar
+*.tar.gz
+
+# Local environment overrides
+.env
+.env.*
+.codex
